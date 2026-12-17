@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My Coloring Tracker — WAS Studio VIP Edition</title>
+<meta name="description" content="An interactive coloring progress tracker for five coloring book collections: Pretty Girl, African Beauty, Cozy Girl, Sweet &amp; Salty and That Girl. Tick off pages and chapters, track dates, favorites, color palettes and notes. Minimalist premium planner look, like a digital habit tracker or reading journal.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--ink:#2a2433;--mut:#7d7788;--line:#ddd7e6;--soft:#f3eff9;--vio:#5a3e8e;--gold:#b8965a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17141d;--ink:#ece8f3;--mut:#a39cb0;--line:#332d3f;--soft:#211c2b;--vio:#b9a2ea;--gold:#d2b57c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17141d;--ink:#ece8f3;--mut:#a39cb0;--line:#332d3f;--soft:#211c2b;--vio:#b9a2ea;--gold:#d2b57c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:780px;margin:0 auto;padding:22px 18px 60px}
+h1,h2,h3,.serif{font-family:"Crimson Text",Georgia,serif;font-weight:600;margin:0}
+h1{font-size:34px;color:var(--vio);line-height:1.1;margin:4px 0 6px}
+.eb{font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--gold);margin:0}
+.sub{font-family:"Crimson Text",Georgia,serif;font-style:italic;font-size:19px;color:var(--mut);margin:0 0 4px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:4px 0 18px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+nav a{flex:none;padding:7px 13px;border:1px solid var(--line);border-radius:99px;color:var(--mut);text-decoration:none;font-size:12px;letter-spacing:.06em;font-weight:600}
+nav a.on{background:var(--vio);border-color:var(--vio);color:var(--bg)}
+.sum{display:flex;gap:10px;margin:18px 0 12px}
+.sum div{flex:1;background:var(--soft);border-radius:10px;padding:12px;font-size:11px;color:var(--mut);letter-spacing:.05em}
+.sum b{display:block;font:600 28px "Crimson Text",Georgia,serif;color:var(--vio);letter-spacing:0}
+.bar{display:flex;gap:3px;margin:8px 0}
+.bar i{flex:1;height:7px;border:1px solid var(--c);border-radius:4px;overflow:hidden;font-style:normal}
+.bar i.g{margin-right:7px}.bar.s i{height:5px}
+.bar b{display:block;height:100%;background:var(--c)}
+.card{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;color:inherit;text-decoration:none;position:relative}
+.card:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:2px;background:var(--c)}
+.card .n{font:600 40px "Crimson Text",Georgia,serif;color:var(--line);min-width:52px;text-align:center}
+.card .m{flex:1;min-width:0}.card h3{font-size:22px;letter-spacing:.04em}
+.lb{font-size:10px;letter-spacing:.18em;font-weight:700;text-transform:uppercase;color:color-mix(in srgb,var(--c) 70%,var(--ink))}
+.mu{color:var(--mut);font-size:12px}
+.ind{width:24px;height:24px;border:1.5px solid var(--c);border-radius:6px;flex:none;display:grid;place-items:center}
+.ind.on,.cb[aria-checked=true]{background:var(--c)}
+.ind.on:after,.cb[aria-checked=true]:after{content:"✓";color:#fff;font-size:15px;font-weight:700}
+.cb{width:24px;height:24px;border:1.5px solid var(--c);border-radius:6px;background:var(--bg);flex:none;cursor:pointer;padding:0;display:grid;place-items:center}
+.ch{margin:30px 0 0;--c:var(--vio)}
+.chh{display:flex;gap:12px;align-items:flex-start;padding-bottom:10px;border-bottom:1.5px solid var(--c)}
+.chh h2{font-size:22px;letter-spacing:.05em}.chh .r{margin-left:auto;text-align:right;font-size:12px;color:var(--mut);white-space:nowrap}
+.chh .r .bar{width:96px;margin-left:auto}
+.row{display:flex;gap:12px;align-items:center;padding:9px 0 9px 2px;border-bottom:1px solid var(--line)}
+.row .pn{font-size:11px;font-weight:700;letter-spacing:.1em;color:color-mix(in srgb,var(--c) 70%,var(--ink));width:22px}
+.row .t{flex:1;font:19px "Crimson Text",Georgia,serif}.row.d .t{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--line)}
+.st{border:0;background:none;font-size:20px;color:var(--line);cursor:pointer;padding:2px 4px}.st.on{color:var(--gold)}
+.f{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0}.f label{flex:1;min-width:150px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--mut)}
+input,select,textarea{display:block;width:100%;margin-top:5px;font:15px system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;letter-spacing:0;text-transform:none}
+textarea{min-height:130px;resize:vertical;font:italic 18px/1.5 "Crimson Text",Georgia,serif}
+h2.s{font-size:26px;color:var(--vio);margin:34px 0 4px}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:10px}
+.pc{border:1px solid var(--line);border-radius:12px;padding:12px}
+.sws{display:flex;gap:8px;margin-top:10px}
+.sw{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);position:relative;overflow:hidden;cursor:pointer}
+.sw input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.fin{text-align:center;border:1px solid var(--gold);border-radius:14px;padding:26px 18px;margin-top:14px;outline:1px solid var(--line);outline-offset:-7px}
+.fin h2{font-size:42px;color:var(--vio)}
+.cl{display:flex;align-items:center;gap:12px;padding:9px 4px;border-bottom:1px solid var(--line);text-align:left;font:19px "Crimson Text",Georgia,serif}
+.cl i{width:10px;height:10px;border-radius:50%;background:var(--c)}.cl .ind{margin-left:auto}
+.btn{margin-top:40px;background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:8px 14px;font-size:12px;cursor:pointer}
+.nm{display:block;max-width:300px;margin:10px 0 2px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--mut)}
+.ft{margin-top:44px;padding-top:18px;border-top:1px solid var(--line)}.ft .msg{font-family:"Crimson Text",Georgia,serif;font-style:italic;font-size:17px;color:var(--mut);margin:0 0 6px}
+.fb{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.fb .btn{margin-top:0}
+@media print{nav,.btn,.st{display:none}}
+</style>
+</head>
+<body>
+<div class="w">
+<p class="eb" style="margin-top:6px">WAS Studio VIP Edition</p>
+<label class="nm">My name<input id="nm" data-k="name" placeholder="Your name" autocomplete="name"></label>
+<nav id="nav"></nav>
+<main id="m"><noscript><h1>Almost there</h1><p class="sub">This tracker needs to be opened in a web browser.</p><p>If you are reading this message, your device is only previewing the file. Open it in Safari, Chrome or Edge from an online link, or use the PDF tracker instead.</p></noscript></main>
+<footer class="ft"><p class="msg">Your progress is automatically saved. You can export a backup anytime if you wish to keep an extra copy.</p>
+<p class="mu" id="ls" style="margin:0"></p>
+<div class="fb"><button class="btn" id="ex">Export Backup</button><button class="btn" id="rs">Reset all progress</button></div></footer>
+</div>
+<script>
+const P=s=>s;
+const C=[
+{n:"01",t:"PRETTY GIRL",s:"Color Your Vibe",g:"",k:["#D0638F"],ch:[["01","HAIR & BEAUTY","","Braids & Mirror|Wash Day|Hair Accessories|Getting Ready|The Beauty Corner"],["02","FASHION","","Closet Day|Outfit Check|Streetwear Vibe|Elegant Evening|Casual Girl|Old Money Mood|Fashion Accessories"],["03","PRETTY GIRL MOMENTS","","Coffee Date|Shopping Day|Bookstore Girl|Study & Glow|Sunday Morning|Self-Care Night"],["04","HER SPACE","","Dream Bedroom|Vanity Corner|Cozy Desk|Wardrobe Corner|Jewelry Collection|Shoe Collection"],["05","VIBES","","Flower Girl|City Girl|Beach Day|Picnic Girl|Night Out|Main Character"]]},
+{n:"02",t:"AFRICAN BEAUTY",s:"Color Your Beauty",g:"An African-Inspired Fashion & Lifestyle Coloring Book",k:["#B5573A"],ch:[["I","CROWN","Hair & Beauty","Braids & Gold|Natural Hair Day|The Hair Salon|Headwrap Beauty|Beauty Vanity|Skincare & Self-Care"],["II","ADORNED","Fashion & Jewelry","Ankara Look|Modern Boubou|Prints & Patterns|Street Style|Jewelry & Gold|The Perfect Outfit|Fashion Accessories"],["III","EVERYDAY","African Girlhood","Morning at the Cafe|Market Day|Girls' Day Out|Getting Ready|Sunday Afternoon|The Boutique"],["IV","ROOTED","Spaces & Places","African City Girl|Beach Day|Cozy African Home|The Beauty Studio|African-Inspired Interior|Market Basket"],["V","GLOW","Celebration & Beauty","Celebration Day|Rooftop Evening|Jewelry Collection|Flowers & Textiles|Fabric & Accessories"]]},
+{n:"03",t:"COZY GIRL",s:"Color Your Calm",g:"Slow moments. Soft feelings. Little joys.",k:["#7DB4DE"],ch:[["1","THE JOY OF TOGETHERNESS","","Girls' Game Night|A Day with Grandma|Pajama Party|The Cozy Living Room|Sunday with Family|Tea for Two"],["2","LITTLE CREATIVE JOYS","","Pottery Afternoon|Paint Your Day|The Flower Workshop|A Little Craft Corner|Sewing Something Lovely|Handmade Happiness"],["3","MADE WITH LOVE","","Let's Bake Cookies|Sunday Pancakes|The Little Bakery|Homemade Lemonade|A Sweet Little Treat|The Cozy Kitchen"],["4","LITTLE MOMENTS OF CALM","","A Book and a Blanket|Knitting Together|The Reading Nook|Lost in Music|A Quiet Afternoon|A Cozy Bedroom"],["5","SEASONS OF COMFORT","","Autumn Walk|Pumpkin Picking|Spring Picnic|Summer Garden Party|Winter by the Window|A Little Garden Moment"]]},
+{n:"04",t:"SWEET & SALTY",s:"Color Your Snacks",g:"Good food. Good moods. Great little moments.",k:["#E8644F"],ch:[["01","SWEET CRAVINGS","Little treats, endless happiness.","Donut Delight|Strawberry Shortcake|Cookie Break|Pancake Stack|Sweet Little Cupcakes|Ice Cream Dreams"],["02","SALTY CRAVINGS","When savory hits the spot.","Burger Obsession|Pizza Party|Loaded Nachos|The Perfect Sandwich|Crispy & Crunchy|Taco Tuesday"],["03","SIP & SAVOR","Something delicious to drink.","Bubble Tea Mood|Milkshake Magic|Coffee & Croissant|Smoothie Fresh|Lemonade Days|The Sweet Café Date"],["04","SNACK TIME STORIES","Little moments worth savoring.","Movie Night Snacks|Study Fuel|A Sweet Date|After-School Treat|Picnic Bites|Midnight Cravings"],["05","THE ULTIMATE FOODIE","More than snacks, it's an experience.","Brunch Goals|The Bakery Box|Sweet & Salty Board|Build Your Own Sundae|The Snack Shop|A Feast of Little Treats"]]},
+{n:"05",t:"THAT GIRL",s:"Color Your Goal",g:"Your dreams. Your journey. Your future.",k:["#7C1D3B","#9AB35C","#2A4DA6","#C9A24B","#6A3FA3"],ch:[["I","THE VISION","Dreams, Aspirations & Possibilities","The Vision Board|Big Dreams, Bigger Plans|A World of Possibilities|Dear Future Me|Dream Without Limits|The Dreamers' Club"],["II","THE DRIVE","Ambition, Action & Determination","The Girl with a Plan|Building Her Empire|One Step at a Time|Work in Progress|Make It Happen|The Study Session"],["III","THE GROWTH","Learning, Confidence & Self-Development","Knowledge Is Power|Her Creative Mind|Speak Your Mind|The Art of Becoming|Confidence Looks Good on You|The Girls Who Grow Together"],["IV","THE BALANCE","Wellness, Habits & Personal Balance","A Morning for Myself|Mind, Body & Soul|The Reset Ritual|A Little Time Offline|Consistency Over Perfection|Finding Her Rhythm"],["V","THE FUTURE","Independence, Achievements & Possibilities","Her Own Way|The First Big Win|Passport to Possibilities|The Woman She Envisions|She Believed, She Built|The Life I'm Creating"]]}
+];
+const K="was-vip-tracker-v1";
+let S={d:{},st:{},dt:{},fav:{},pal:{},notes:"",ach:"",done:{},name:"",saved:""};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
+let ok=true;
+const stamp=()=>{const e=document.getElementById("ls");if(!e)return;e.textContent=!ok?"Automatic saving is not available in this browser.":S.saved?"Last saved: "+new Date(S.saved).toLocaleString([],{dateStyle:"medium",timeStyle:"short"}):"Last saved: nothing yet"};
+const save=()=>{try{S.saved=new Date().toISOString();localStorage.setItem(K,JSON.stringify(S));ok=true}catch(e){ok=false}stamp()};
+const pad=n=>String(n).padStart(2,"0");
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+C.forEach((c,i)=>{let n=0;c.ch.forEach((h,j)=>{h.p=h[3].split("|").map(t=>({t,n:pad(++n),id:i+"-"+n}))})});
+const col=(c,j)=>c.k[j]||c.k[0];
+const nd=h=>h.p.filter(p=>S.d[p.id]).length;
+const cnt=c=>c.ch.reduce((a,h)=>a+nd(h),0);
+const chD=c=>c.ch.filter(h=>nd(h)==h.p.length).length;
+const bar=(gs,cls)=>`<div class="bar ${cls||""}">${gs.map(g=>`<i class="${g.g?"g":""}" style="--c:${g.c}"><b style="width:${g.f*100}%"></b></i>`).join("")}</div>`;
+const chBar=(c,cls)=>bar(c.ch.map((h,j)=>({c:col(c,j),f:nd(h)/h.p.length})),cls);
+const get=p=>p.split(".").reduce((o,k)=>o&&o[k],S);
+const set=(p,v)=>{const a=p.split(".");let o=S;a.slice(0,-1).forEach(k=>o=o[k]||(o[k]={}));o[a[a.length-1]]=v;save()};
+
+function home(){
+ const tp=C.reduce((a,c)=>a+cnt(c),0),tc=C.reduce((a,c)=>a+chD(c),0),tk=C.filter(c=>cnt(c)==30).length;
+ const all=C.flatMap((c,i)=>c.ch.map((h,j)=>({c:col(c,j),f:nd(h)/h.p.length,g:j==4&&i<4})));
+ return `<p class="eb">Overview</p><h1>My Collection Dashboard</h1><p class="sub">${S.name?esc(S.name)+"’s":"Your"} creative journey, all in one place.</p>
+ <div class="sum"><div><b>${tk}</b>of 5 collections</div><div><b>${tc}</b>of 25 chapters</div><div><b>${tp}</b>of 150 pages</div></div>${bar(all)}
+ ${C.map((c,i)=>`<a class="card" href="#c${i+1}" style="--c:${c.k[0]}"><span class="n">${c.n}</span><span class="m"><span class="lb">Collection ${c.n}</span><h3>${esc(c.t)}</h3><span class="sub" style="font-size:16px">${esc(c.s)}</span>${chBar(c,"s")}<span class="mu">${cnt(c)} / 30 pages · 5 chapters</span></span><span class="ind ${cnt(c)==30?"on":""}"></span></a>`).join("")}`;
+}
+
+function coll(i){
+ const c=C[i];
+ return `<p class="lb" style="--c:${c.k[0]}">Collection ${c.n}</p><h1>${esc(c.t)}</h1><p class="sub">${esc(c.s)}</p>${c.g?`<p class="mu" style="margin:0">${esc(c.g)}</p>`:""}
+ <div class="f"><label>Start date<input type="date" data-k="dt.${i}s" value="${S.dt[i+"s"]||""}"></label><label>Completion date<input type="date" data-k="dt.${i}e" value="${S.dt[i+"e"]||""}"></label></div>
+ <p class="mu" style="margin:0"><b>${chD(c)}</b> / 5 chapters · <b>${cnt(c)}</b> / 30 pages</p>${chBar(c)}
+ ${c.ch.map((h,j)=>{const d=nd(h),n=h.p.length,cc=col(c,j);return `<section class="ch" style="--c:${cc}">
+ <div class="chh"><button class="cb" role="checkbox" aria-checked="${d==n}" aria-label="Chapter complete" data-ch="${i}.${j}"></button>
+ <div><span class="lb">Chapter ${esc(h[0])}</span><h2>${esc(h[1])}</h2>${h[2]?`<span class="sub" style="font-size:15px">${esc(h[2])}</span>`:""}</div>
+ <div class="r">${d} / ${n} pages completed${bar([{c:cc,f:d/n}],"s")}</div></div>
+ ${h.p.map(p=>`<div class="row ${S.d[p.id]?"d":""}"><button class="cb" role="checkbox" aria-checked="${!!S.d[p.id]}" aria-label="${esc(p.t)}" data-p="${p.id}"></button><span class="pn">${p.n}</span><span class="t">${esc(p.t)}</span><button class="st ${S.st[p.id]?"on":""}" data-s="${p.id}" aria-label="Favorite">${S.st[p.id]?"★":"☆"}</button></div>`).join("")}</section>`}).join("")}`;
+}
+
+function me(){
+ const tk=C.filter(c=>cnt(c)==30).length,fp=[];
+ C.forEach(c=>c.ch.forEach(h=>h.p.forEach(p=>S.st[p.id]&&fp.push(`${c.n} · ${p.n} — ${esc(p.t)}`))));
+ return `<p class="eb">Personal</p><h1>My Coloring Journey</h1>
+ <h2 class="s">My Coloring Favorites</h2><p class="mu" style="margin:0">Star pages as you go and they will appear here.</p>
+ <div class="f"><label>Favorite collection<select data-k="fav.col"><option value="">—</option>${C.map(c=>`<option ${S.fav.col==c.t?"selected":""}>${esc(c.t)}</option>`).join("")}</select></label><label>Favorite chapter<input data-k="fav.ch" value="${esc(S.fav.ch||"")}"></label></div>
+ <div>${fp.length?fp.map(x=>`<div class="row"><span class="st on">★</span><span class="t">${x}</span></div>`).join(""):`<p class="mu">No favorite pages yet.</p>`}</div>
+ <h2 class="s">My Color Palettes</h2><div class="pal">${[0,1,2,3,4,5].map(i=>`<div class="pc"><input data-k="pal.${i}.n" placeholder="Palette name" value="${esc(get("pal."+i+".n")||"")}"><div class="sws">${[0,1,2,3,4].map(j=>{const v=get("pal."+i+"."+j);return `<label class="sw" style="${v?"background:"+v:""}"><input type="color" data-sw data-k="pal.${i}.${j}" value="${v||"#ffffff"}"></label>`}).join("")}</div></div>`).join("")}</div>
+ <h2 class="s">My Creative Notes</h2><textarea data-k="notes" placeholder="Reflections, ideas and coloring experiences…">${esc(S.notes||"")}</textarea>
+ <h2 class="s">Completed!</h2><div class="fin"><p class="eb">My Coloring Journey</p><h2>${tk==5?"Completed!":"Almost there"}</h2>
+ <p class="sub" style="margin:8px 0 16px">${tk==5?"Congratulations"+(S.name?", "+esc(S.name):"")+"! You have colored your way through all five WAS Studio collections.":tk+" of 5 collections completed. Keep going, every page counts."}</p>
+ ${C.map(c=>`<div class="cl" style="--c:${c.k[0]}"><i></i>${c.n} · ${esc(c.t)}<span class="ind ${cnt(c)==30?"on":""}"></span></div>`).join("")}
+ <div class="f" style="text-align:left"><label>Completion date<input type="date" data-k="done.date" value="${S.done.date||""}"></label></div>
+ <label class="mu" style="display:block;text-align:left;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700">I completed all five collections and I am proud of…<textarea data-k="ach" style="min-height:90px;text-transform:none;letter-spacing:0">${esc(S.ach||"")}</textarea></label></div>`;
+}
+
+let last="";
+function render(){
+ const r=(location.hash||"#home").slice(1),m=/^c([1-5])$/.exec(r);
+ document.getElementById("nav").innerHTML=[["home","Dashboard"],...C.map((c,i)=>["c"+(i+1),c.n]),["me","Journey"]].map(([h,l])=>`<a href="#${h}" class="${h==r?"on":""}">${l}</a>`).join("");
+ document.getElementById("m").innerHTML=m?coll(m[1]-1):r=="me"?me():home();
+ if(r!=last){window.scrollTo(0,0);last=r}
+}
+document.addEventListener("click",e=>{
+ const p=e.target.closest("[data-p]"),h=e.target.closest("[data-ch]"),s=e.target.closest("[data-s]");
+ if(p){S.d[p.dataset.p]=!S.d[p.dataset.p]}
+ else if(h){const[i,j]=h.dataset.ch.split(".").map(Number),ch=C[i].ch[j],all=nd(ch)==ch.p.length;ch.p.forEach(x=>S.d[x.id]=!all)}
+ else if(s){S.st[s.dataset.s]=!S.st[s.dataset.s]}
+ else return;
+ save();render();
+});
+document.addEventListener("input",e=>{
+ const k=e.target.dataset.k;if(!k)return;
+ set(k,e.target.value);
+ if(e.target.dataset.sw)e.target.parentNode.style.background=e.target.value;
+});
+window.addEventListener("hashchange",render);
+const rs=document.getElementById("rs");let armed=0;
+rs.onclick=()=>{if(!armed){armed=1;rs.textContent="Tap again to erase everything";setTimeout(()=>{armed=0;rs.textContent="Reset all progress"},4000)}else{S={d:{},st:{},dt:{},fav:{},pal:{},notes:"",ach:"",done:{},name:S.name||"",saved:""};save();armed=0;rs.textContent="Reset all progress";render()}};
+const nm=document.getElementById("nm");nm.value=S.name||"";nm.onchange=render;
+document.getElementById("ex").onclick=()=>{
+ const d=new Date(),b=new Blob([JSON.stringify({app:"My Coloring Tracker - WAS Studio VIP Edition",version:1,exportedAt:d.toISOString(),data:S},null,2)],{type:"application/json"}),a=document.createElement("a");
+ a.href=URL.createObjectURL(b);a.download="my-coloring-tracker-backup-"+d.toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+render();stamp();
+</script>
+</body>
+</html>
